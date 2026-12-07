@@ -22,11 +22,11 @@ jobs:
       matrix:
         include:
           - label: main
-            sha: ace7dac9cc94b02fc93dc9f588b7f04079339931
+            sha: 8c419c0c525248eaf16c215d8154df5cb261627f
           - label: fix
-            sha: c999499f6aebe44314438a411f325476ae00cffb
+            sha: 11d593e12ec200507ad517689c0df3356f366e48
     env:
-      TEST_SHA: c999499f6aebe44314438a411f325476ae00cffb
+      TEST_SHA: 11d593e12ec200507ad517689c0df3356f366e48
     timeout-minutes: 75
     defaults:
       run:
