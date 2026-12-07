@@ -5,14 +5,15 @@ on:
     branches: [ab/consent-dismiss]
 
 env:
-  A_REF: fcc16ebb629eb20a9f1279421185620ca14aa0e5
-  B_REF: 2500d80c49789426d8a7bc10d61b3e248934542b
+  A_REF: 8c419c0c525248eaf16c215d8154df5cb261627f
+  B_REF: 656cf117a4ed21c66860e24a9e64a49f0b388fd4
+  C_REF: b5d4245b28596bb9de70e1890eec6f756e9cf970
   CARGO_NET_RETRY: "10"
   CARGO_INCREMENTAL: "0"
 
 jobs:
   core:
-    name: core tests B
+    name: core tests C
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -23,7 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           git clone --quiet --filter=blob:none --no-checkout https://github.com/abonneth/cua-fork src
-          git -C src checkout --quiet --force "$B_REF"
+          git -C src checkout --quiet --force "$C_REF"
           cd src/libs/cua-driver/rust
           cargo fmt --all -- --check
           cargo test --locked -p cua-driver-core --lib 2>&1 | tail -15
@@ -36,7 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        build: [A, B]
+        build: [A, B, C]
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@4716b85f2fac3e324e64fa2810f6b5c3905760a5
