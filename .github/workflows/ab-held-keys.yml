@@ -24,9 +24,9 @@ jobs:
           - label: main
             sha: 8c419c0c525248eaf16c215d8154df5cb261627f
           - label: fix
-            sha: 11d593e12ec200507ad517689c0df3356f366e48
+            sha: 35f80ae7d6ce94f3386389df28f03f3ac94a1d49
     env:
-      TEST_SHA: 11d593e12ec200507ad517689c0df3356f366e48
+      TEST_SHA: 35f80ae7d6ce94f3386389df28f03f3ac94a1d49
     timeout-minutes: 75
     defaults:
       run:
